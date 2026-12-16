@@ -1,43 +1,93 @@
-# PhishShift – Machine Learning Based Phishing Message Risk Scanner
+# 🛡️ PhishShift – AI-Powered Phishing Message Risk Scanner
 
-## Project Overview
+<p align="center">
+  <b>🔐 Detect Suspicious Messages. Stay Safe Online.</b>
+</p>
 
-PhishShift is a Machine Learning-based web application designed to identify potentially suspicious phishing messages. It analyzes message content using Machine Learning models and rule-based detection techniques to estimate the risk level of a message.
+<p align="center">
+  A Machine Learning-Based Web Application for Phishing Message Detection
+</p>
 
-The system classifies messages into three categories: **Phishing, Legitimate, and Manual Review**. It also provides a dashboard to view scan statistics, detected reasons, analytics, and previous scan history.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" />
+  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange?logo=scikitlearn" />
+  <img src="https://img.shields.io/badge/Database-SQLite-blue?logo=sqlite" />
+  <img src="https://img.shields.io/badge/Status-Completed-success" />
+</p>
 
-## Features
+---
 
-- **Message Scanning:** Analyze email and SMS message content.
-- **Machine Learning Detection:** Uses Linear Support Vector Machine (SVM) and Naive Bayes models.
-- **Rule-Based Detection:** Identifies suspicious phrases and URL indicators.
-- **Risk Classification:** Displays Phishing, Legitimate, or Manual Review results.
-- **Dashboard:** Displays total scans and message classification statistics.
-- **Scan History:** Stores and displays previously scanned messages.
-- **Analytics:** Visualizes message risk distribution.
-- **SQLite Database:** Stores scan records and related results.
-- **Responsive Interface:** Dark-themed dashboard built with HTML, CSS, and JavaScript.
+## 🌟 About the Project
 
-## Technologies Used
+**PhishShift** is a Machine Learning-based web application developed to identify potentially suspicious phishing messages in emails and SMS.
 
-| Category | Technologies |
+The system combines **Machine Learning algorithms and rule-based detection** to analyze message content and classify it into three categories:
+
+- 🔴 **PHISHING** – Potentially malicious message detected.
+- 🟢 **LEGITIMATE** – No significant phishing indicators detected.
+- 🟠 **MANUAL REVIEW** – Additional verification is recommended.
+
+PhishShift provides an interactive dashboard where users can scan messages, view detection results, monitor statistics, and access previous scan history.
+
+## ✨ Key Features
+
+| Feature | Description |
 |---|---|
-| Programming Language | Python |
-| Frontend | HTML, CSS, JavaScript |
-| Backend | FastAPI |
-| Machine Learning | Scikit-learn |
-| ML Algorithms | Linear SVM, Naive Bayes |
-| Text Processing | TF-IDF Vectorization |
-| Database | SQLite |
-| Server | Uvicorn |
-| Version Control | Git and GitHub |
+| 🔍 Message Scanner | Analyze email and SMS messages |
+| 🤖 ML Detection | Uses Linear SVM and Naive Bayes |
+| 🚨 Rule-Based Detection | Identifies suspicious phrases and URL indicators |
+| 📊 Dashboard Analytics | Displays scanning statistics and risk distribution |
+| 📜 Scan History | Stores previous scan results |
+| 🗄️ Database Integration | Uses SQLite for scan record storage |
+| 🌙 Modern UI | Attractive dark-themed responsive interface |
+| ⚡ Fast API | Backend powered by FastAPI |
 
-## Project Structure
+## 🛠️ Technologies Used
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,html,css,js,sqlite,git,github,vscode" />
+</p>
+
+- **Programming Language:** Python
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** FastAPI
+- **Machine Learning:** Scikit-learn
+- **Algorithms:** Linear Support Vector Machine (SVM), Naive Bayes
+- **Text Vectorization:** TF-IDF
+- **Database:** SQLite
+- **Server:** Uvicorn
+- **Version Control:** Git & GitHub
+
+## 🧠 Machine Learning Approach
+
+PhishShift uses two Machine Learning algorithms:
+
+### 1️⃣ Linear Support Vector Machine (SVM)
+Classifies message text using numerical features generated through TF-IDF vectorization.
+
+### 2️⃣ Naive Bayes
+Provides an additional text classification model for comparison and evaluation.
+
+### 3️⃣ Rule-Based Detection
+Checks messages for suspicious phrases and URL patterns.
+
+**Examples of suspicious indicators:**
+- ⚠️ Verify your account
+- ⚠️ Urgent action required
+- ⚠️ Unusual sign in
+- ⚠️ Account suspended
+- ⚠️ Claim your reward
+- ⚠️ Payment confirmation
+- ⚠️ Password expired
+- ⚠️ Immediate verification
+
+## 📂 Project Structure
 
 ```text
 PhishShift/
 │
-├── backend/
+├── 📁 backend/
 │   ├── main.py
 │   ├── scanner.py
 │   ├── database.py
@@ -45,191 +95,133 @@ PhishShift/
 │   ├── evaluate.py
 │   └── create_dataset.py
 │
-├── dataset/
-│   ├── raw/
-│   └── processed/
+├── 📁 dataset/
+│   ├── 📁 raw/
+│   └── 📁 processed/
 │
-├── frontend/
+├── 📁 frontend/
 │   ├── index.html
 │   ├── style.css
 │   └── script.js
 │
-├── models/
+├── 📁 models/
 │   ├── linear_svm.pkl
 │   ├── naive_bayes.pkl
 │   └── tfidf_vectorizer.pkl
 │
-├── reports/
+├── 📁 reports/
 │
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
 
-*Note: The structure above shows the main project files. Your actual folder may contain additional files.*
+## ⚙️ Installation and Setup
 
-## Installation and Setup
+Follow these steps to run PhishShift locally.
 
-### 1. Clone the Repository
+### 📥 Step 1: Clone the Repository
 
 ```bash
 git clone https://github.com/sushmaberlin15-bot/PhishShift.git
 ```
 
-### 2. Open the Project Folder
+### 📁 Step 2: Navigate to the Project Folder
 
 ```bash
 cd PhishShift
 ```
 
-### 3. Create a Virtual Environment
+### 🐍 Step 3: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 4. Activate the Virtual Environment (Windows PowerShell)
+### 🔌 Step 4: Activate the Virtual Environment
+
+**Windows PowerShell:**
 
 ```powershell
 .venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+### 📦 Step 5: Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running the Application
+## 🚀 Run the Application
 
-### Step 1: Start the Backend Server
+### 🖥️ Start the Backend
 
-Open the first terminal and execute:
+Open Terminal 1:
 
 ```bash
 python -m uvicorn backend.main:app --reload
 ```
 
-Backend URL:
+Backend URL: http://127.0.0.1:8000
 
-http://127.0.0.1:8000
+API Documentation: http://127.0.0.1:8000/docs
 
-API Documentation:
+### 🌐 Start the Frontend
 
-http://127.0.0.1:8000/docs
-
-### Step 2: Start the Frontend Server
-
-Open a second terminal and execute:
+Open Terminal 2:
 
 ```bash
 python -m http.server 5500 --directory frontend
 ```
 
-Frontend URL:
+Frontend URL: http://127.0.0.1:5500
 
-http://127.0.0.1:5500
+### 🎯 Start Scanning!
 
-### Step 3: Use the Application
+1. Open the dashboard in your browser.
+2. Enter an email or SMS message.
+3. Click the **Scan Message** button.
+4. View the prediction and risk level.
+5. Check suspicious indicators.
+6. Explore scan history and analytics.
 
-1. Open the frontend URL in your browser.
-2. Enter an email or SMS message in the scanner.
-3. Click the Scan button.
-4. View the predicted status and risk level.
-5. Check detected suspicious indicators.
-6. View scan history and dashboard analytics.
+## 🔗 API Endpoints
 
-## Machine Learning Models
-
-PhishShift uses two Machine Learning algorithms:
-
-**1. Linear Support Vector Machine (SVM)**
-
-Used to classify message text based on TF-IDF features.
-
-**2. Naive Bayes**
-
-Used as an additional text classification model for comparison and evaluation.
-
-**TF-IDF Vectorization** converts message text into numerical features for Machine Learning prediction.
-
-## Rule-Based Detection
-
-The application also checks for suspicious indicators such as:
-
-- Verify your account
-- Urgent action required
-- Unusual sign in
-- Account suspended
-- Claim your reward
-- Payment confirmation
-- Password expired
-- Immediate verification
-
-These indicators are used along with the ML prediction to determine whether a message should be flagged for phishing or manual review.
-
-## API Endpoints
-
-| Method | Endpoint | Description |
+| HTTP Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/` | Backend status |
 | GET | `/health` | Health check |
-| POST | `/scan` | Scan a message |
+| POST | `/scan` | Analyze a message |
 | GET | `/stats` | Dashboard statistics |
-| GET | `/history` | Previous scan records |
+| GET | `/history` | Retrieve scan history |
 
-## Database
+## 📊 Dataset and Model Evaluation
 
-PhishShift uses SQLite to store scan history.
+The project uses a synthetic educational dataset containing **500 messages**:
 
-The database records include:
+- 🔴 250 Phishing messages
+- 🟢 250 Legitimate messages
 
-- Scan ID
-- Message content
-- Detection status
-- Prediction
-- Risk level
-- Model label
-- Detection reasons
-- Scan timestamp
+The dataset is used for training and evaluating the classification models.
 
-## Dataset and Evaluation
+⚠️ **Note:** Evaluation scores are based on this synthetic dataset. They do not guarantee equivalent accuracy on real-world phishing messages.
 
-The project uses a synthetic educational dataset containing 500 messages:
+## 🔮 Future Enhancements
 
-- 250 Phishing messages
-- 250 Legitimate messages
+- 🌍 Integration with larger real-world phishing datasets.
+- 🔗 Advanced suspicious URL analysis.
+- 🧠 Improved Natural Language Processing techniques.
+- 📧 Email security integration.
+- ☁️ Cloud deployment and monitoring.
+- 📈 Enhanced model robustness and performance.
 
-The dataset is used for model training and evaluation. The reported evaluation results are based on this synthetic dataset and should not be interpreted as proof of real-world phishing detection accuracy.
+## ⚠️ Disclaimer
 
-## Limitations
+PhishShift is developed for educational and cybersecurity awareness purposes. It is not a replacement for professional cybersecurity solutions. Users should independently verify suspicious messages and avoid clicking unknown links or sharing confidential information.
 
-- Detection results depend on the training dataset and model quality.
-- Some legitimate messages may require manual review.
-- Suspicious phrases alone do not confirm that a message is phishing.
-- The application is an educational security project and should not replace professional security tools.
+---
 
-## Future Enhancements
+## 👩‍💻 Developed By
 
-- Integration with larger real-world phishing datasets.
-- Improved detection of suspicious URLs.
-- Advanced natural language processing techniques.
-- Email security integration.
-- Cloud deployment and monitoring.
-- Improved model accuracy and robustness testing.
-
-## Disclaimer
-
-PhishShift is developed for educational and cybersecurity awareness purposes. Users should independently verify suspicious messages and avoid clicking unknown links or sharing confidential information.
-
-## Author
-
-**Sushma Berlin**
-
-Artificial Intelligence and Data Science Student
-
-Indra Ganesan College of Engineering
-
-## GitHub Repository
-
-[PhishShift – GitHub](https://github.com/sushmaberlin15-bot/PhishShift)
+<p align="center">
+  <b>✨
