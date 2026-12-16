@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishShift | Cybersecurity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">🛡</div>
+            <div>
+                <h2>PhishShift</h2>
+                <span>SECURITY CENTER</span>
+            </div>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+        <nav class="side-nav">
+            <a href="#dashboard" class="active">▦ <span>Dashboard</span></a>
+            <a href="#scanner">⌕ <span>Message Scanner</span></a>
+            <a href="#history">◷ <span>Scan History</span></a>
+            <a href="#analytics">◈ <span>Analytics</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>System Online</strong>
+                    <small>Scanner is ready</small>
+                </div>
+            </div>
+            <p>PhishShift v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="top-eyebrow">CYBERSECURITY MONITORING</p>
+                <h1>Security Dashboard</h1>
+            </div>
+            <button class="refresh-button" onclick="loadDashboard()">
+                ↻ Refresh Dashboard
+            </button>
+        </header>
+
+        <section class="welcome-panel" id="dashboard">
+            <div>
+                <span class="welcome-tag">● LIVE MONITORING</span>
+                <h2>Welcome to <span>PhishShift</span></h2>
+                <p>Detect suspicious messages. Identify phishing threats.<br>
+                   Make safer digital decisions.</p>
+                <a href="#scanner" class="primary-link">Start Scanning →</a>
+            </div>
+            <div class="shield-art">🛡️</div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card blue-card">
+                <div class="stat-top">
+                    <span>Total Scanned</span>
+                    <div class="stat-icon">▤</div>
+                </div>
+                <h2 id="totalScanned">0</h2>
+                <p>All analyzed messages</p>
+            </div>
+
+            <div class="stat-card red-card">
+                <div class="stat-top">
+                    <span>Phishing Detected</span>
+                    <div class="stat-icon">⚠</div>
+                </div>
+                <h2 id="phishingCount">0</h2>
+                <p>High risk messages</p>
+            </div>
+
+            <div class="stat-card green-card">
+                <div class="stat-top">
+                    <span>Legitimate</span>
+                    <div class="stat-icon">✓</div>
+                </div>
+                <h2 id="legitimateCount">0</h2>
+                <p>Low risk messages</p>
+            </div>
+
+            <div class="stat-card orange-card">
+                <div class="stat-top">
+                    <span>Manual Reviews</span>
+                    <div class="stat-icon">◷</div>
+                </div>
+                <h2 id="manualCount">0</h2>
+                <p>Require attention</p>
+            </div>
+        </section>
+
+        <section class="scanner-card panel" id="scanner">
+            <div class="panel-heading">
+                <div>
+                    <span class="section-kicker">THREAT DETECTION</span>
+                    <h2>Message Scanner</h2>
+                    <p>Analyze email or SMS content for suspicious indicators.</p>
+                </div>
+                <div class="scanner-icon">⌕</div>
+            </div>
+
+            <label for="messageInput">MESSAGE CONTENT</label>
+            <textarea id="messageInput" rows="6"
+                placeholder="Paste your email or SMS message here..."></textarea>
+
+            <div class="scanner-footer">
+                <span>🔒 Your message is analyzed by the local scanner.</span>
+                <div class="actions">
+                    <button id="scanButton" onclick="scanMessage()" class="scan-button">
+                        ⌕ Scan Message
+                    </button>
+                    <button class="clear-button" onclick="clearMessage()">Clear</button>
+                </div>
+            </div>
+
+            <p id="loading" class="loading" hidden>◌ Analyzing message...</p>
+
+            <div id="result" class="result-box" hidden>
+                <div class="result-heading">
+                    <div>
+                        <span class="section-kicker">ANALYSIS COMPLETE</span>
+                        <h3>Scan Result</h3>
+                    </div>
+                    <span id="status" class="result-status"></span>
+                </div>
+
+                <div class="result-metrics">
+                    <div>
+                        <small>PREDICTION</small>
+                        <strong id="prediction"></strong>
+                    </div>
+                    <div>
+                        <small>RISK LEVEL</small>
+                        <strong id="risk"></strong>
+                    </div>
+                    <div>
+                        <small>DECISION SCORE</small>
+                        <strong id="decisionScore"></strong>
+                    </div>
+                </div>
+
+                <div class="reason-panel">
+                    <strong>Detected Reasons</strong>
+                    <ul id="reasons"></ul>
+                </div>
+            </div>
+
+            <p id="error" class="error" hidden></p>
+        </section>
+
+        <section class="analytics-section" id="analytics">
+            <div class="section-title">
+                <div>
+                    <span class="section-kicker">VISUAL INSIGHTS</span>
+                    <h2>Security Analytics</h2>
+                </div>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="chart-card panel">
+                    <h3>Message Distribution</h3>
+                    <p>Breakdown of scanned messages</p>
+
+                    <div class="donut" id="donutChart">
+                        <div class="donut-center">
+                            <strong id="chartTotal">0</strong>
+                            <span>MESSAGES</span>
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="legend-dot phishing-dot"></i>Phishing</span>
+                        <span><i class="legend-dot legit-dot"></i>Legitimate</span>
+                        <span><i class="legend-dot review-dot"></i>Manual Review</span>
+                    </div>
+                </div>
+
+                <div class="chart-card panel">
+                    <h3>Risk Analysis</h3>
+                    <p>Distribution by risk category</p>
+
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar-label"><span>High Risk</span><strong id="highValue">0</strong></div>
+                            <div class="bar-track"><div class="bar high" id="highBar"></div></div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Low Risk</span><strong id="lowValue">0</strong></div>
+                            <div class="bar-track"><div class="bar low" id="lowBar"></div></div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label"><span>Uncertain</span><strong id="uncertainValue">0</strong></div>
+                            <div class="bar-track"><div class="bar uncertain" id="uncertainBar"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history-section panel" id="history">
+            <div class="section-heading">
+                <div>
+                    <span class="section-kicker">ACTIVITY LOG</span>
+                    <h2>Recent Scan History</h2>
+                    <p>Previously analyzed messages</p>
+                </div>
+                <button onclick="loadHistory()" class="refresh-button">↻ Refresh History</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>MESSAGE</th>
+                            <th>STATUS</th>
+                            <th>RISK</th>
+                            <th>DATE & TIME</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="5">Loading history...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="info-section panel">
+            <span class="section-kicker">ABOUT THE SYSTEM</span>
+            <h2>How PhishShift Works</h2>
+            <div class="info-grid">
+                <div><span>01</span><h3>Input</h3><p>Enter an email or SMS message for analysis.</p></div>
+                <div><span>02</span><h3>Analyze</h3><p>Machine learning and rule-based indicators inspect the text.</p></div>
+                <div><span>03</span><h3>Result</h3><p>Review the risk classification and detected reasons.</p></div>
+            </div>
+        </section>
+
+        <p class="disclaimer">
+            Educational decision-support tool only. Results do not guarantee message safety.
+            Never share passwords or OTPs.
+        </p>
+
+        <footer>© 2026 PhishShift | Educational Cybersecurity Project</footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

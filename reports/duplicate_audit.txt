@@ -1,0 +1,19 @@
+
+PHISHSHIFT DUPLICATE AUDIT
+==========================
+
+Original messages: 500
+Unique normalized messages: 20
+Repeated rows after normalization: 480
+
+Duplicate handling:
+- Original raw dataset was preserved.
+- Repeated messages were identified.
+- No rows were deleted.
+- Duplicate groups are recorded in the processed CSV.
+
+Dataset type:
+Synthetic educational dataset.
+
+Output file:
+C:\Users\Lenovo\Desktop\INTERNSHIP\Month 2\PhishShift\dataset\processed\cleaned_messages.csv
