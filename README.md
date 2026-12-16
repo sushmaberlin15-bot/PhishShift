@@ -221,7 +221,12 @@ PhishShift is developed for educational and cybersecurity awareness purposes. It
 
 ---
 
-## 👩‍💻 Developed By
+👩‍💻 Developed By
 
-<p align="center">
-  <b>✨
+<p align="center">   <b>✨ Sushma Berlin ✨</b><br/>   Artificial Intelligence and Data Science Student<br/>   Indra Ganesan College of Engineering </p>
+
+<p align="center">   🔗 <a href="https://github.com/sushmaberlin15-bot/PhishShift">GitHub Repository</a> </p>
+
+<p align="center">   ⭐ If you find this project interesting, consider giving it a star! </p>
+
+<p align="center">   <b>🛡️ PhishShift – Think Before You Click!</b> </p>
