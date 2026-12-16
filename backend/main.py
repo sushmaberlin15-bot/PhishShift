@@ -1,6 +1,9 @@
 
+from pathlib import Path
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from backend.scanner import scan_message
@@ -10,6 +13,9 @@ from backend.database import (
     get_scan_history,
     get_dashboard_stats
 )
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(
     title="PhishShift Message Risk Scanner",
@@ -35,14 +41,6 @@ def startup():
     initialize_database()
 
 
-@app.get("/")
-def home():
-    return {
-        "project": "PhishShift Message Risk Scanner",
-        "status": "Backend running successfully"
-    }
-
-
 @app.get("/health")
 def health():
     return {"status": "healthy"}
@@ -50,11 +48,8 @@ def health():
 
 @app.post("/scan")
 def scan(request: MessageRequest):
-
     result = scan_message(request.message)
-
     save_scan(request.message, result)
-
     return result
 
 
@@ -65,6 +60,12 @@ def stats():
 
 @app.get("/history")
 def history():
-    return {
-        "history": get_scan_history()
-    }
+    return {"history": get_scan_history()}
+
+
+# Serve the frontend website
+app.mount(
+    "/",
+    StaticFiles(directory=str(FRONTEND_DIR), html=True),
+    name="frontend"
+)
